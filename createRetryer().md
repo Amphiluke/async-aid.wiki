@@ -2,6 +2,8 @@
 
 The `createRetryer()` API is designed for situations where an asynchronous operation should be repeated in case of failure. For that, `createRetryer()` creates a wrapper function (a *“retryer”*) that repeatedly calls the original async function until the latter succeeds or until the allowed number of retries is exceeded.
 
+## Usage example
+
 ```javascript
 import {createRetryer} from 'async-aid';
 
