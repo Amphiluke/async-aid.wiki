@@ -2,6 +2,8 @@
 
 The “Superseder” API can be handy in situations where two or more *“identical”* requests may be executed concurrently, resulting in a race condition. Typically, in such situations, only the result of the most recent request is of interest, while other concurrent requests return stale data that should be ignored. Like other utilities in the library, the `createSuperseder()` guard creates a wrapper function (a *“superseder”*) that returns a promise. If such a superseder is called multiple times while previous calls are still pending, only the result of the most recent call is used. All pending promises get settled with the result or error of the latest call.
 
+## Usage example
+
 As an example, let’s imagine we have a function that fetches aggregated data for plotting a composite dashboard. There are also various events that independently trigger dashboard updates. If multiple events can fire “simultaneously”, causing a race condition, it seems reasonable to use the “Superseder” API, so that we can ensure our dashboard always displays the most recent data.
 
 ```javascript
