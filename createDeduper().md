@@ -4,6 +4,8 @@ The `createDeduper()` API is somewhat similar to [`createCacher()`](https://gith
 
 This technique is useful in cases where several independent parties may simultaneously access the same asynchronous API. Without appropriate measures, this may lead to request duplication. A deduper prevents this situation by allowing multiple callers to share the same pending promise.
 
+## Usage example
+
 ```javascript
 import {createDeduper} from 'async-aid';
 
