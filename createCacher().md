@@ -2,6 +2,8 @@
 
 The `createCacher()` API guards a user-defined async function by producing a thing *“cacher”*, an async wrapper that caches the results of the original function call. Repeated call attempts just return previously cached promise without relaunching the original function.
 
+## Usage example
+
 ```javascript
 import {createCacher} from 'async-aid';
 
