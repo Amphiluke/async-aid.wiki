@@ -1,6 +1,6 @@
 ## Synopsis
 
-The `createDeduper()` API is somewhat similar to [`createCacher()`](https://github.com/Amphiluke/async-aid/wiki/createCacher()) in that it guards a user-defined async function by producing a wrapper async function, a *“deduper”*. The difference is that the deduper protects the original async function from repeated invocations *just while it is pending*. Every repeated call gets the same pending promise produced by the first call in the active queue. As soon as the currently pending promise settles, the wrapper allows for a new call of the original function.
+The `createDeduper()` API is somewhat similar to [`createCacher()`](./createCacher()) in that it guards a user-defined async function by producing a wrapper async function, a *“deduper”*. The difference is that the deduper protects the original async function from repeated invocations *just while it is pending*. Every repeated call gets the same pending promise produced by the first call in the active queue. As soon as the currently pending promise settles, the wrapper allows for a new call of the original function.
 
 This technique is useful in cases where several independent parties may simultaneously access the same asynchronous API. Without appropriate measures, this may lead to request duplication. A deduper prevents this situation by allowing multiple callers to share the same pending promise.
 
@@ -33,7 +33,7 @@ const userList4 = await getUsers(); // logs 'Fetching…'
 
 ## Key-based deduplication
 
-If you want your deduper to perform deduplication selectively based on the arguments it is passed, you’ll need to provide it with a *key function*, the concept you might remember from the [Cacher APIs documentation](https://github.com/Amphiluke/async-aid/wiki/createCacher()#maintaining-multiple-caches). For example, we can enhance our fictional User API by allowing one to query a list of users with a specific role. The deduper will use the provided key function to differentiate logically independent async processes.
+If you want your deduper to perform deduplication selectively based on the arguments it is passed, you’ll need to provide it with a *key function*, the concept you might remember from the [Cacher APIs documentation](./createCacher()#maintaining-multiple-caches). For example, we can enhance our fictional User API by allowing one to query a list of users with a specific role. The deduper will use the provided key function to differentiate logically independent async processes.
 
 ```javascript
 import {createDeduper} from 'async-aid';

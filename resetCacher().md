@@ -4,7 +4,7 @@ For cases where manual cache invalidation is required, the library provides a fu
 
 ## Simple cacher reset
 
-The first and the only required parameter of the reset function is a cacher you’ve created using the [`createCacher()`](https://github.com/Amphiluke/async-aid/wiki/createCacher()) API.
+The first and the only required parameter of the reset function is a cacher you’ve created using the [`createCacher()`](./createCacher()) API.
 
 ```javascript
 import {createCacher, resetCacher} from 'async-aid';
@@ -26,7 +26,7 @@ window.addEventListener('languagechange', async () => {
 
 ## Key-based cacher reset
 
-If your cacher [maintains multiple caches](https://github.com/Amphiluke/async-aid/wiki/createCacher()#maintaining-multiple-caches), you may also provide a distinct cache key as a second argument to clear cache for this specific key only. Not providing a key results in clearing the entire storage of your cacher.
+If your cacher [maintains multiple caches](./createCacher()#maintaining-multiple-caches), you may also provide a distinct cache key as a second argument to clear cache for this specific key only. Not providing a key results in clearing the entire storage of your cacher.
 
 ```javascript
 import {createCacher, resetCacher} from 'async-aid';

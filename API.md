@@ -1,14 +1,14 @@
 The APIs provided by the `async-aid` library are categorized as follows:
 
 * Cacher API
-  - [`createCacher()`](https://github.com/Amphiluke/async-aid/wiki/createCacher())
-  - [`resetCacher()`](https://github.com/Amphiluke/async-aid/wiki/resetCacher())
+  - [`createCacher()`](./createCacher())
+  - [`resetCacher()`](./resetCacher())
 * Deduper API
-  - [`createDeduper()`](https://github.com/Amphiluke/async-aid/wiki/createDeduper())
-  - [`resetDeduper()`](https://github.com/Amphiluke/async-aid/wiki/resetDeduper())
+  - [`createDeduper()`](./createDeduper())
+  - [`resetDeduper()`](./resetDeduper())
 * Retryer API
-  - [`createRetryer()`](https://github.com/Amphiluke/async-aid/wiki/createRetryer())
+  - [`createRetryer()`](./createRetryer())
 * Superseder API
-  - [`createSuperseder()`](https://github.com/Amphiluke/async-aid/wiki/createSuperseder())
+  - [`createSuperseder()`](./createSuperseder())
 * Timekeeper API
-  - [`createTimekeeper()`](https://github.com/Amphiluke/async-aid/wiki/createTimekeeper())
+  - [`createTimekeeper()`](./createTimekeeper())
