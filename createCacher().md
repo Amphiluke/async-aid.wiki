@@ -71,11 +71,9 @@ console.assert(result2 === '<faulty-url> is unavailable');
 
 ## Maintaining multiple caches
 
-Sometimes you may want your cacher to use different caches depending on arguments it is passed. Say, Geo API in our examples could return countries on the per-continent basis. In this case, our cacher should maintain several caches, one for each continent. This is where the concept of a *“key function”* comes into play.
+Sometimes you may want your cacher to use different caches depending on arguments it is passed. Say, Geo API in our examples could return countries on the per-continent basis. In this case, our cacher should maintain several caches, one for each continent. This is where the concept of a [*key function*](./Key-function) comes into play.
 
-The `async-aid` library intentionally doesn’t try to guess which cache to use for which set of arguments. Making such guess would be unreliable and error prone, given the infinite number of possible cases. Instead, the library allows the user decide how to map arguments to a specific cache storage.
-
-In order to make a cacher maintain multiple independent caches, you need to provide it an additional option `keyFn`. This is a function which takes the same arguments as the original async function and returns a distinct key. A cacher uses this this key to differentiate which cache storage to retrieve. To make things clear, consider the following example.
+In order to make a cacher maintain multiple independent caches, you need to provide it an additional option `keyFn`. This is a function which takes the same arguments as the original async function and returns a distinct key (cache identifier). A cacher uses this this key to differentiate which cache storage to retrieve. To make things clear, consider the following example.
 
 
 ```javascript
@@ -100,5 +98,3 @@ const oceaniaCountries = await getCountriesByContinent('OC');
 // Logs nothing and doesn’t send a request (cache for AF is used)
 console.assert(africanCountries === await getCountriesByContinent('AF')); // OK
 ```
-
-The logic for determining a cache key depending on the arguments can be as complex as you need it to be. Anyway, only you know your application well enough to decide how to structure the cache. Notice that the key function must not return `undefined` or `null` as a key.

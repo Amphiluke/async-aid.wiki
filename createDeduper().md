@@ -33,7 +33,7 @@ const userList4 = await getUsers(); // logs 'Fetching…'
 
 ## Key-based deduplication
 
-If you want your deduper to perform deduplication selectively based on the arguments it is passed, you’ll need to provide it with a *key function*, the concept you might remember from the [Cacher APIs documentation](./createCacher()#maintaining-multiple-caches). For example, we can enhance our fictional User API by allowing one to query a list of users with a specific role. The deduper will use the provided key function to differentiate logically independent async processes.
+If you want your deduper to perform deduplication selectively based on the arguments it is passed, you’ll need to provide it with a [*key function*](./Key-function). For example, we can enhance our fictional User API by allowing one to query a list of users with a specific role. The deduper will use the provided key function to differentiate logically independent async processes.
 
 ```javascript
 import {createDeduper} from 'async-aid';

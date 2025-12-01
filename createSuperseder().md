@@ -27,7 +27,7 @@ new EventSource('/data.php').addEventListener('update', async () => {
 
 ## Key-based superseding
 
-A superseder can also be made “more selective” based on the arguments it is passed. For that, you’ll need to provide it with a *key function*, the concept you might remember from the [Cacher APIs documentation](./createCacher()#maintaining-multiple-caches). Processes identified differently by a key function do not affect each other when executed in parallel by the same superseder.
+A superseder can also be made “more selective” based on the arguments it is passed. For that, you’ll need to provide it with a [*key function*](./Key-function). Processes identified differently by a key function do not affect each other when executed in parallel by the same superseder.
 
 ```javascript
 import {createSuperseder} from 'async-aid';
