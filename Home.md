@@ -14,6 +14,7 @@ Utilities provided by `async-aid` work both on the server side (in the Node.js e
 
 ## Table of contents
 
+1. [About `async-aid`](#about-async-aid)
 1. [Installing](./Installing)
 1. [Cacher API: `createCacher()`](./createCacher())
 1. [Cacher API: `resetCacher()`](./resetCacher())

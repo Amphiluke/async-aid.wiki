@@ -1,5 +1,6 @@
 ### Table of contents
 
+1. [About `async-aid`](./Home)
 1. [Installing](./Installing)
 1. [Cacher API: `createCacher()`](./createCacher())
 1. [Cacher API: `resetCacher()`](./resetCacher())
